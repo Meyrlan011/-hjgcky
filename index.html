@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>KZ Cities AI</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:500px;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:16px;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#4facfe;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2b8cff;
+}
+
+#answer{
+    margin-top:20px;
+    font-size:16px;
+    text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2> Қазақстан қалалары AI</h2>
+
+<input id="question" placeholder="Сұрақ жаз... мысалы: Тараз туралы айт">
+
+<button onclick="askAI()">Сұрау</button>
+
+<div id="answer"></div>
+</div>
+
+<script>
+
+const API_KEY = " ";
+
+async function askAI(){
+
+    let question = document.getElementById("question").value;
+    let answerBox = document.getElementById("answer");
+
+    answerBox.innerHTML = "⏳ Жауап дайындалып жатыр...";
+
+    let response = await fetch("https://api.openai.com/v1/chat/completions",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json",
+            "Authorization":"Bearer " + API_KEY
+        },
+        body:JSON.stringify({
+            model:"gpt-4.1-mini",
+            messages:[
+                {
+                    role:"system",
+                    content:"Сен Қазақстан қалалары туралы қазақ тілінде жауап беретін көмекшісің."
+                },
+                {
+                    role:"user",
+                    content:question
+                }
+            ]
+        })
+    });
+
+    let data = await response.json();
+    answerBox.innerHTML = data.choices[0].message.content;
+}
+
+</script>
+
+</body>
+</html>
